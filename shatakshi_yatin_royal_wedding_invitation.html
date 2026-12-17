@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shatakshi &amp; Yatin | Royal Wedding Invitation</title>
+
+  <!-- =========================================================
+       WHATSAPP & SOCIAL MEDIA PREVIEW (OPEN GRAPH) META TAGS
+       Replace 'https://yourdomain.github.io/wedding/preview.jpg'
+       with the actual URL of your couple cover photo (1200x630px).
+  ========================================================== -->
+  <meta name="description" content="With the blessings of elders, join us to celebrate the royal wedding of Shatakshi & Yatin on 9 February 2027." />
+  <meta property="og:title" content="Shatakshi & Yatin | Shubh Vivah" />
+  <meta property="og:description" content="You are cordially invited to celebrate the Royal Rajputana Wedding of Shatakshi & Yatin — 4, 7 & 9 February 2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/4A0E17/E6CFA0?text=Shatakshi+%26+Yatin%0A09.02.2027" />
+  <meta name="theme-color" content="#4A0E17" />
+
+  <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond & Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & BASE STYLES
+    ========================================================== */
+    :root {
+      --burgundy-deep: #2B070C;
+      --burgundy: #4A0E17;
+      --burgundy-light: #631622;
+      --gold: #C5A059;
+      --gold-light: #E6CFA0;
+      --gold-bright: #F5E6C4;
+      --gold-dark: #9B7732;
+      --ivory: #FAF4E8;
+      --ivory-dark: #EFE5D1;
+      --text-dark: #38181D;
+      --text-muted: #6B444A;
+      --font-royal: 'Cinzel Decorative', serif;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-body: 'Lora', serif;
+      --font-hindi: 'Noto Serif Devanagari', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--burgundy-deep);
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--ivory);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    body.gates-closed {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Gold Foil Text Utility */
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 35%, var(--gold) 65%, var(--gold-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-text-light {
+      background: linear-gradient(135deg, #E6CFA0 0%, #FFF4D4 45%, #C5A059 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtle Mandala Watermark Background */
+    .mandala-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.055;
+    }
+
+    .mandala-spin {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Falling Petals & Gold Dust Canvas */
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* =========================================================
+       2. INTERACTIVE PALACE GATE ENTRANCE (3D OPENING)
+    ========================================================== */
+    #gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      perspective: 1800px;
+      background: #1A0407;
+      transition: opacity 0.9s ease 0.85s, visibility 0.9s ease 0.85s;
+    }
+
+    #gate-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-door {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 40%, #5B131E 0%, #380910 65%, #230408 100%);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .gate-left {
+      transform-origin: left center;
+      border-right: 2px solid var(--gold);
+      justify-content: flex-end;
+    }
+
+    .gate-right {
+      transform-origin: right center;
+      border-left: 2px solid var(--gold);
+      justify-content: flex-start;
+    }
+
+    #gate-overlay.opened .gate-left {
+      transform: rotateY(-108deg) translateX(-18%);
+    }
+
+    #gate-overlay.opened .gate-right {
+      transform: rotateY(108deg) translateX(18%);
+    }
+
+    /* Ornate Recessed Palace Door Panels */
+    .door-frame {
+      position: absolute;
+      inset: 14px;
+      border: 2px solid rgba(197, 160, 89, 0.6);
+      box-shadow: inset 0 0 0 5px rgba(43, 7, 12, 0.9), inset 0 0 0 6px rgba(230, 207, 160, 0.35);
+      pointer-events: none;
+    }
+
+    .door-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        radial-gradient(circle at 25px 25px, var(--gold-light) 2px, transparent 2.5px),
+        radial-gradient(circle at 75px 75px, var(--gold-light) 2px, transparent 2.5px);
+      background-size: 100px 100px;
+      pointer-events: none;
+    }
+
+    .door-handle {
+      width: 14px;
+      height: 54px;
+      border: 2px solid var(--gold-light);
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+      box-shadow: 0 0 18px rgba(230, 207, 160, 0.5);
+      position: relative;
+      z-index: 2;
+      margin: 0 12px;
+    }
+
+    /* Center Seal & Tap Button on Closed Gates */
+    .gate-center-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    #gate-overlay.opened .gate-center-content {
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+    }
+
+    .seal-card {
+      background: rgba(43, 7, 12, 0.88);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 0 6px rgba(43, 7, 12, 0.65), 0 0 0 7px rgba(230, 207, 160, 0.45), 0 25px 60px rgba(0, 0, 0, 0.65);
+      padding: 36px 28px 34px;
+      border-radius: 160px 160px 24px 24px;
+      max-width: 340px;
+      width: 100%;
+      backdrop-filter: blur(6px);
+    }
+
+    .ganesha-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 10px rgba(230, 207, 160, 0.4));
+    }
+
+    .gate-shloka {
+      font-family: var(--font-hindi);
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .gate-monogram {
+      font-family: var(--font-royal);
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      margin: 8px 0 4px;
+    }
+
+    .gate-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #D8B46C 0%, #F4E1B2 50%, #B88F42 100%);
+      color: var(--burgundy-deep);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 1px solid #FFF2D1;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(230, 207, 160, 0.48), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+      min-height: 50px;
+    }
+
+    .open-btn:hover, .open-btn:active {
+      transform: scale(1.04);
+      box-shadow: 0 0 38px rgba(245, 230, 196, 0.72), 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(230, 207, 160, 0.4), 0 8px 20px rgba(0, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 38px rgba(245, 230, 196, 0.8), 0 8px 24px rgba(0, 0, 0, 0.45); }
+    }
+
+    /* =========================================================
+       3. MAIN INVITATION SECTIONS & ORNAMENTS
+    ========================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto;
+      max-width: 280px;
+    }
+
+    .ornate-divider span.line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornate-divider svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-padding {
+      padding: 78px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-serif);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-royal);
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      color: var(--burgundy);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       4. HERO SECTION (ROYAL PALACE ARCH)
+    ========================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, #631521 0%, #4A0E17 48%, #2B070C 100%);
+      color: var(--ivory);
+      padding: 60px 18px 80px;
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(230, 207, 160, 0.42);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .hero-arch-frame {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      padding: 46px 26px 40px;
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      border-radius: 240px 240px 24px 24px;
+      background: linear-gradient(180deg, rgba(43, 7, 12, 0.55) 0%, rgba(74, 14, 23, 0.35) 100%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 6px rgba(43, 7, 12, 0.5), inset 0 0 0 7px rgba(230, 207, 160, 0.25);
+    }
+
+    .hero-blessing {
+      font-family: var(--font-hindi);
+      color: var(--gold-light);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .hero-names {
+      font-family: var(--font-royal);
+      font-size: clamp(2.2rem, 7vw, 4.15rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 10px 0 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      display: block;
+      margin: -4px 0;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      font-style: italic;
+      color: var(--ivory);
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      line-height: 1.5;
+    }
+
+    .hero-date-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 24px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    /* Countdown Timer */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 460px;
+      margin: 34px auto 0;
+    }
+
+    .countdown-box {
+      background: rgba(43, 7, 12, 0.72);
+      border: 1px solid rgba(230, 207, 160, 0.55);
+      border-radius: 14px;
+      padding: 14px 6px;
+      box-shadow: inset 0 0 18px rgba(197, 160, 89, 0.12);
+    }
+
+    .countdown-num {
+      display: block;
+      font-family: var(--font-royal);
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .countdown-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 244, 232, 0.82);
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       5. FAMILY BLESSINGS & COUPLE SECTION
+    ========================================================== */
+    .families-section {
+      background:
+        radial-gradient(circle at top center, #FFFDF7 0%, var(--ivory) 65%, var(--ivory-dark) 100%);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    }
+
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .family-card {
+      background: #FFFDF8;
+      border: 1.5px solid var(--gold);
+      border-radius: 180px 180px 22px 22px;
+      padding: 52px 28px 38px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(74, 14, 23, 0.08), inset 0 0 0 6px #FFFDF8, inset 0 0 0 7px rgba(197, 160, 89, 0.4);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .family-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(74, 14, 23, 0.13), inset 0 0 0 6px #FFFDF8, inset 0 0 0 7px rgba(197, 160, 89, 0.65);
+    }
+
+    .family-side-label {
+      font-family: var(--font-serif);
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .person-name {
+      font-family: var(--font-royal);
+      font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+    .parent-relation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .parent-names {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .weds-crest {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .weds-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 5px var(--ivory), 0 0 0 6px var(--gold), 0 12px 26px rgba(74, 14, 23, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    /* =========================================================
+       6. WEDDING EVENTS & ITINERARY SECTION
+    ========================================================== */
+    .events-section {
+      background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy) 50%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      position: relative;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .events-section .section-kicker {
+      color: var(--gold-light);
+    }
+
+    .events-section .section-title {
+      color: var(--gold-bright);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .event-card {
+      background: linear-gradient(180deg, #FAF4E8 0%, #F2E7D3 100%);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 150px 150px 22px 22px;
+      padding: 40px 24px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38), inset 0 0 0 5px #FAF4E8, inset 0 0 0 6px rgba(197, 160, 89, 0.55);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 58px rgba(0, 0, 0, 0.48), inset 0 0 0 5px #FAF4E8, inset 0 0 0 6px var(--gold);
+    }
+
+    .event-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(74, 14, 23, 0.25);
+    }
+
+    .event-icon-wrap svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .event-name {
+      font-family: var(--font-royal);
+      font-size: 1.38rem;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .event-date {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      border-top: 1px solid rgba(197, 160, 89, 0.6);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.6);
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+
+    .event-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .event-venue-box {
+      background: rgba(74, 14, 23, 0.05);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .event-venue-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--burgundy);
+      margin-bottom: 2px;
+    }
+
+    .event-address {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(74, 14, 23, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      min-height: 48px;
+    }
+
+    .map-btn:hover, .map-btn:active {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
+      box-shadow: 0 12px 24px rgba(74, 14, 23, 0.35);
+    }
+
+    /* =========================================================
+       7. ROYAL PHOTO GALLERY & LIGHTBOX
+    ========================================================== */
+    .gallery-section {
+      background: radial-gradient(circle at center, #FFFDF8 0%, var(--ivory) 100%);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 120px 120px 16px 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      background: linear-gradient(145deg, #4A0E17 0%, #2B070C 100%);
+      box-shadow: 0 12px 30px rgba(74, 14, 23, 0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(74, 14, 23, 0.28), 0 0 0 2px var(--gold-light);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(43, 7, 12, 0.88) 100%);
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 4, 7, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 75vh;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .lightbox-btn {
+      position: fixed;
+      background: rgba(74, 14, 23, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: var(--burgundy-light);
+      transform: scale(1.08);
+    }
+
+    .lightbox-close { top: 20px; right: 20px; }
+    .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* =========================================================
+       8. FOOTER (NO RSVP)
+    ========================================================== */
+    footer {
+      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      text-align: center;
+      padding: 64px 20px 54px;
+      border-top: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .footer-blessing {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      color: var(--ivory);
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .footer-names {
+      font-family: var(--font-royal);
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      margin-bottom: 6px;
+    }
+
+    .footer-date {
+      font-family: var(--font-serif);
+      letter-spacing: 0.24em;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       9. FLOATING AUDIO TOGGLE BUTTON
+    ========================================================== */
+    .audio-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .audio-toggle.visible {
+      display: flex;
+    }
+
+    .audio-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    /* =========================================================
+       10. RESPONSIVE BREAKPOINTS (MOBILE-FIRST TUNING)
+    ========================================================== */
+    @media (max-width: 900px) {
+      .events-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      .families-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+        gap: 18px;
+      }
+
+      .weds-crest {
+        margin: -6px 0;
+        z-index: 2;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .section-padding {
+        padding: 58px 0;
+      }
+
+      .hero-arch-frame {
+        padding: 40px 18px 34px;
+        border-radius: 170px 170px 20px 20px;
+      }
+
+      .countdown-grid {
+        gap: 7px;
+      }
+
+      .countdown-box {
+        padding: 11px 4px;
+      }
+
+      .family-card {
+        padding: 44px 20px 30px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body class="gates-closed">
+
+  <!-- Optional Background Music (Replace src with your own .mp3 file like 'audio/shehnai.mp3') -->
+  <audio id="bgMusic" loop preload="none">
+    <!-- <source src="audio/shehnai.mp3" type="audio/mpeg" /> -->
+  </audio>
+
+  <!-- Subtle Rotating Mandala Watermark -->
+  <div class="mandala-bg" aria-hidden="true">
+    <svg class="mandala-spin" viewBox="0 0 200 200" fill="none" stroke="#9B7732" stroke-width="0.6">
+      <circle cx="100" cy="100" r="95" />
+      <circle cx="100" cy="100" r="78" stroke-dasharray="3 3" />
+      <circle cx="100" cy="100" r="58" />
+      <circle cx="100" cy="100" r="36" />
+      <g>
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(30 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(60 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(90 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(120 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(150 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(180 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(210 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(240 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(270 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(300 100 100)" />
+        <path d="M100 5 C118 40, 118 60, 100 95 C82 60, 82 40, 100 5 Z" transform="rotate(330 100 100)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Falling Rose Petals & Gold Dust Canvas -->
+  <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       INTERACTIVE ROYAL PALACE GATE ENTRANCE
+  ========================================================== -->
+  <div id="gate-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
+    <div class="gate-door gate-left">
+      <div class="door-pattern"></div>
+      <div class="door-frame"></div>
+      <div class="door-handle"></div>
+    </div>
+
+    <div class="gate-door gate-right">
+      <div class="door-pattern"></div>
+      <div class="door-frame"></div>
+      <div class="door-handle"></div>
+    </div>
+
+    <div class="gate-center-content">
+      <div class="seal-card">
+        <!-- Minimalist Royal Ganesha Emblem SVG -->
+        <svg class="ganesha-icon" viewBox="0 0 64 64" fill="none" stroke="#E6CFA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 8 C29 12, 35 15, 32 19" />
+          <path d="M22 22 C16 20, 12 25, 16 32 C19 37, 23 36, 25 33" />
+          <path d="M42 22 C48 20, 52 25, 48 32 C45 37, 41 36, 39 33" />
+          <path d="M24 22 C24 18, 40 18, 40 22 C40 31, 35 34, 34 42 C33.5 47, 29 50, 25 48 C22 46, 22 43, 25 42" />
+          <path d="M18 46 C24 54, 40 54, 46 46" />
+          <circle cx="32" cy="24" r="1.4" fill="#E6CFA0" />
+        </svg>
+
+        <p class="gate-shloka">|| श्री गणेशाय नमः ||</p>
+        <div class="gate-monogram gold-text-light">S &amp; Y</div>
+        <p class="gate-subtitle">Shubh Vivah</p>
+
+        <button type="button" class="open-btn" id="openGateBtn">
+          Tap to Open Invitation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE WEDDING WEBSITE
+  ========================================================== -->
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-arch-frame">
+        <p class="hero-blessing">|| श्री गणेशाय नमः ||</p>
+
+        <div class="ornate-divider">
+          <span class="line"></span>
+          <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <span class="line"></span>
+        </div>
+
+        <h1 class="hero-names gold-text-light">
+          Shatakshi
+          <span class="hero-amp">&amp;</span>
+          Yatin
+        </h1>
+
+        <div class="ornate-divider">
+          <span class="line"></span>
+          <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          <span class="line"></span>
+        </div>
+
+        <p class="hero-subtitle">
+          Request the honour of your gracious presence to celebrate their royal union
+        </p>
+
+        <div class="hero-date-badge">9 February 2027</div>
+
+        <!-- Live Countdown Timer to 9 February 2027 -->
+        <div class="countdown-grid" id="countdown" aria-label="Countdown to the wedding">
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-days">--</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-hours">--</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-minutes">--</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-seconds">--</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FAMILY BLESSINGS & COUPLE SECTION -->
+    <section class="section-padding families-section" id="families">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">With Heavenly Blessings</p>
+          <h2 class="section-title">The Royal Families</h2>
+          <div class="ornate-divider">
+            <span class="line"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <div class="families-grid">
+          <!-- Bride's Side -->
+          <div class="family-card reveal">
+            <p class="family-side-label">Bride&rsquo;s Side</p>
+            <h3 class="person-name">Shatakshi</h3>
+            <p class="parent-relation">Daughter of</p>
+            <p class="parent-names">
+              Shri Sunil Kumar Rajput<br />
+              &amp; Smt. Bhumesh Rajput
+            </p>
+          </div>
+
+          <!-- Center Crest -->
+          <div class="weds-crest reveal">
+            <div class="weds-circle">Weds</div>
+          </div>
+
+          <!-- Groom's Side -->
+          <div class="family-card reveal">
+            <p class="family-side-label">Groom&rsquo;s Side</p>
+            <h3 class="person-name">Yatin</h3>
+            <p class="parent-relation">Son of</p>
+            <p class="parent-names">
+              Shri Harish Chandra Lohani<br />
+              &amp; Smt. Kavita Lohani
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WEDDING EVENTS & ITINERARY -->
+    <section class="section-padding events-section" id="events">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Save The Dates</p>
+          <h2 class="section-title">Wedding Celebrations</h2>
+          <div class="ornate-divider">
+            <span class="line"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <div class="events-grid">
+          <!-- Event 1: Ring Ceremony -->
+          <article class="event-card reveal">
+            <div>
+              <div class="event-icon-wrap" aria-hidden="true">
+                <!-- Custom SVG Ring Motif -->
+                <svg viewBox="0 0 48 48" fill="none" stroke="#E6CFA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="24" cy="29" r="12" />
+                  <path d="M19 16 L24 10 L29 16 L24 19 Z" fill="#C5A059" fill-opacity="0.35" />
+                  <line x1="24" y1="5" x2="24" y2="8" />
+                  <line x1="15" y1="9" x2="17" y2="11" />
+                  <line x1="33" y1="9" x2="31" y2="11" />
+                </svg>
+              </div>
+              <h3 class="event-name">Ring Ceremony</h3>
+              <p class="event-date">4 February 2027</p>
+              <p class="event-desc">
+                An enchanting evening of timeless promises, sparkling rings, and joyful celebration as two hearts begin their forever.
+              </p>
+              <div class="event-venue-box">
+                <p class="event-venue-title">Ananda Banquet</p>
+                <p class="event-address">Bijnor&ndash;Najibabad Road, Kiratpur</p>
+              </div>
+            </div>
+
+            <a class="map-btn" href="https://maps.app.goo.gl/YJtBB3oT9HEb4Ea78?g_st=ac" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              View Location on Google Maps
+            </a>
+          </article>
+
+          <!-- Event 2: Haldi & Mehendi -->
+          <article class="event-card reveal">
+            <div>
+              <div class="event-icon-wrap" aria-hidden="true">
+                <!-- Custom SVG Marigold / Henna Motif -->
+                <svg viewBox="0 0 48 48" fill="none" stroke="#E6CFA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="24" cy="24" r="5" fill="#C5A059" fill-opacity="0.4" />
+                  <path d="M24 8 C28 14, 28 17, 24 19 C20 17, 20 14, 24 8 Z" />
+                  <path d="M24 40 C28 34, 28 31, 24 29 C20 31, 20 34, 24 40 Z" />
+                  <path d="M8 24 C14 20, 17 20, 19 24 C17 28, 14 28, 8 24 Z" />
+                  <path d="M40 24 C34 20, 31 20, 29 24 C31 28, 34 28, 40 24 Z" />
+                  <path d="M12.7 12.7 C18 13.5, 20 15.5, 20.5 20.5 C15.5 20, 13.5 18, 12.7 12.7 Z" />
+                  <path d="M35.3 12.7 C34.5 18, 32.5 20, 27.5 20.5 C28 15.5, 30 13.5, 35.3 12.7 Z" />
+                  <path d="M12.7 35.3 C13.5 30, 15.5 28, 20.5 27.5 C20 32.5, 18 34.5, 12.7 35.3 Z" />
+                  <path d="M35.3 35.3 C30 34.5, 28 32.5, 27.5 27.5 C32.5 28, 34.5 30, 35.3 35.3 Z" />
+                </svg>
+              </div>
+              <h3 class="event-name">Haldi &amp; Mehendi</h3>
+              <p class="event-date">7 February 2027</p>
+              <p class="event-desc">
+                A sun-kissed afternoon filled with vibrant turmeric blessings, intricate henna artistry, laughter, and joyful folk melodies.
+              </p>
+              <div class="event-venue-box">
+                <p class="event-venue-title">At Residence</p>
+                <p class="event-address">941/1, Gandhi Nagar, Muzaffarnagar</p>
+              </div>
+            </div>
+
+            <a class="map-btn" href="https://goo.gl/maps/tBsQYj1TCY5Dzy3n7?g_st=ac" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              View Location on Google Maps
+            </a>
+          </article>
+
+          <!-- Event 3: The Royal Wedding -->
+          <article class="event-card reveal">
+            <div>
+              <div class="event-icon-wrap" aria-hidden="true">
+                <!-- Custom SVG Sacred Fire / Mandap Motif -->
+                <svg viewBox="0 0 48 48" fill="none" stroke="#E6CFA0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 9 C29 16, 33 21, 31 27 C29 31, 19 31, 17 27 C15 21, 19 16, 24 9 Z" fill="#C5A059" fill-opacity="0.32" />
+                  <path d="M24 18 C26 21, 27 24, 24 27 C21 24, 22 21, 24 18 Z" />
+                  <path d="M12 31 H36 L33 39 H15 Z" />
+                  <line x1="16" y1="35" x2="32" y2="35" />
+                </svg>
+              </div>
+              <h3 class="event-name">The Royal Wedding</h3>
+              <p class="event-date">9 February 2027</p>
+              <p class="event-desc">
+                The sacred pheras beneath the starlit sky, uniting two souls and two families in an eternal bond of love and tradition.
+              </p>
+              <div class="event-venue-box">
+                <p class="event-venue-title">Prem Bandhan Banquet Hall</p>
+                <p class="event-address">Near Primary School, Malli Bamori, Haldwani</p>
+              </div>
+            </div>
+
+            <a class="map-btn" href="https://maps.app.goo.gl/gom5nQHpBxSEu2jz9" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              View Location on Google Maps
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROYAL PHOTO GALLERY WITH LIGHTBOX -->
+    <section class="section-padding gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">Cherished Moments</p>
+          <h2 class="section-title">Royal Photo Gallery</h2>
+          <div class="ornate-divider">
+            <span class="line"></span>
+            <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             HOW TO REPLACE GALLERY PLACEHOLDERS WITH YOUR OWN PHOTOS:
+             1. Create a folder named 'images' next to this index.html file.
+             2. Upload your photos as photo1.jpg, photo2.jpg ... photo6.jpg.
+             3. Replace each `src="..."` URL below with `images/photo1.jpg`, etc.
+        ========================================================== -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Couple Portrait 1 -->
+          <div class="gallery-item reveal" data-index="0" data-caption="Couple Portrait 1">
+            <img src="https://placehold.co/600x750/4A0E17/E6CFA0?text=Couple+Portrait+1" alt="Couple Portrait 1" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 1</div>
+          </div>
+
+          <!-- Couple Portrait 2 -->
+          <div class="gallery-item reveal" data-index="1" data-caption="Couple Portrait 2">
+            <img src="https://placehold.co/600x750/2B070C/E6CFA0?text=Couple+Portrait+2" alt="Couple Portrait 2" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 2</div>
+          </div>
+
+          <!-- Couple Portrait 3 -->
+          <div class="gallery-item reveal" data-index="2" data-caption="Couple Portrait 3">
+            <img src="https://placehold.co/600x750/5A141F/E6CFA0?text=Couple+Portrait+3" alt="Couple Portrait 3" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 3</div>
+          </div>
+
+          <!-- Couple Portrait 4 -->
+          <div class="gallery-item reveal" data-index="3" data-caption="Couple Portrait 4">
+            <img src="https://placehold.co/600x750/380910/E6CFA0?text=Couple+Portrait+4" alt="Couple Portrait 4" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 4</div>
+          </div>
+
+          <!-- Couple Portrait 5 -->
+          <div class="gallery-item reveal" data-index="4" data-caption="Couple Portrait 5">
+            <img src="https://placehold.co/600x750/4A0E17/E6CFA0?text=Couple+Portrait+5" alt="Couple Portrait 5" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 5</div>
+          </div>
+
+          <!-- Couple Portrait 6 -->
+          <div class="gallery-item reveal" data-index="5" data-caption="Couple Portrait 6">
+            <img src="https://placehold.co/600x750/2B070C/E6CFA0?text=Couple+Portrait+6" alt="Couple Portrait 6" loading="lazy" />
+            <div class="gallery-caption">Couple Portrait 6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. ELEGANT FOOTER (NO RSVP) -->
+  <footer>
+    <div class="container">
+      <p class="footer-blessing">
+        With the blessings of elders and love of both families
+      </p>
+
+      <div class="ornate-divider">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+        <span class="line"></span>
+      </div>
+
+      <p class="footer-names gold-text-light">Shatakshi &amp; Yatin</p>
+      <p class="footer-date">09 . 02 . 2027</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button type="button" class="lightbox-btn lightbox-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+      <p class="lightbox-caption" id="lbCaption"></p>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Floating Audio Mute/Unmute Toggle -->
+  <button type="button" class="audio-toggle" id="audioToggle" aria-label="Toggle background music" title="Toggle music">
+    <svg id="audioIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      /* =========================================================
+         1. GATE OPENING ANIMATION & OPTIONAL AUDIO
+      ========================================================== */
+      const gateOverlay = document.getElementById('gate-overlay');
+      const openGateBtn = document.getElementById('openGateBtn');
+      const bgMusic = document.getElementById('bgMusic');
+      const audioToggle = document.getElementById('audioToggle');
+      let petalsStarted = false;
+
+      openGateBtn.addEventListener('click', () => {
+        gateOverlay.classList.add('opened');
+        document.body.classList.remove('gates-closed');
+
+        // Start gentle falling petals & gold dust
+        if (!petalsStarted) {
+          petalsStarted = true;
+          initPetals();
+        }
+
+        // Gracefully attempt to play audio only if a source is provided
+        if (bgMusic && bgMusic.querySelector('source')) {
+          bgMusic.volume = 0.45;
+          bgMusic.play().then(() => {
+            audioToggle.classList.add('visible');
+          }).catch(() => {
+            // Silently ignore autoplay restrictions
+          });
+        }
+      });
+
+      audioToggle.addEventListener('click', () => {
+        if (!bgMusic) return;
+        if (bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+          audioToggle.style.opacity = '1';
+        } else {
+          bgMusic.pause();
+          audioToggle.style.opacity = '0.55';
+        }
+      });
+
+      /* =========================================================
+         2. LIVE COUNTDOWN TIMER (9 FEBRUARY 2027)
+      ========================================================== */
+      const targetDate = new Date('2027-02-09T00:00:00+05:30').getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl = document.getElementById('cd-minutes');
+        const secsEl = document.getElementById('cd-seconds');
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(mins).padStart(2, '0');
+        secsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================================
+         3. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+      ========================================================== */
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      /* =========================================================
+         4. FALLING ROSE PETALS & GOLD DUST PARTICLES
+      ========================================================== */
+      function initPetals() {
+        const canvas = document.getElementById('petalsCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const count = window.innerWidth < 600 ? 22 : 34;
+        const particles = Array.from({ length: count }, () => createParticle(true));
+
+        function createParticle(randomY) {
+          const isGold = Math.random() > 0.55;
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -20,
+            size: isGold ? 2 + Math.random() * 2.5 : 5 + Math.random() * 5,
+            speedY: 0.55 + Math.random() * 1.1,
+            speedX: (Math.random() - 0.5) * 0.65,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.03,
+            opacity: isGold ? 0.45 + Math.random() * 0.4 : 0.35 + Math.random() * 0.35,
+            isGold
+          };
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+          particles.forEach((p, idx) => {
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.angle) * 0.3;
+            p.angle += p.spin;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.opacity;
+
+            if (p.isGold) {
+              ctx.fillStyle = '#E6CFA0';
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              // Soft rose/marigold petal shape
+              ctx.fillStyle = idx % 2 === 0 ? '#A62C3C' : '#D99B52';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+
+            if (p.y > height + 20) {
+              particles[idx] = createParticle(false);
+            }
+          });
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      }
+
+      /* =========================================================
+         5. PHOTO GALLERY LIGHTBOX (CLICK, KEYBOARD & SWIPE)
+      ========================================================== */
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+      let currentIndex = 0;
+
+      function openLightbox(index) {
+        currentIndex = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentIndex];
+        const img = item.querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCaption.textContent = item.getAttribute('data-caption') || '';
+        lightbox.classList.add('active');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+      }
+
+      galleryItems.forEach((item, index) => {
+        item.addEventListener('click', () => openLightbox(index));
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => openLightbox(currentIndex - 1));
+      lbNext.addEventListener('click', () => openLightbox(currentIndex + 1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) openLightbox(currentIndex - 1);
+          else openLightbox(currentIndex + 1);
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
