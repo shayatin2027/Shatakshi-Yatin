@@ -27,15 +27,15 @@
        1. DESIGN TOKENS & BASE STYLES
     ========================================================== */
     :root {
-      --burgundy-deep: #2B070C;
-      --burgundy: #4A0E17;
-      --burgundy-light: #631622;
-      --gold: #C5A059;
-      --gold-light: #E6CFA0;
-      --gold-bright: #F5E6C4;
-      --gold-dark: #9B7732;
-      --ivory: #FAF4E8;
-      --ivory-dark: #EFE5D1;
+      --burgundy-deep: #24040b;
+      --burgundy: #3b0713;
+      --burgundy-light: #580c1e;
+      --gold: #d4af37;
+      --gold-light: #f3dc8a;
+      --gold-bright: #fff2c6;
+      --gold-dark: #a67c1e;
+      --ivory: #fdf8ee;
+      --ivory-dark: #f4e8cf;
       --text-dark: #38181D;
       --text-muted: #6B444A;
       --font-royal: 'Cinzel Decorative', serif;
@@ -424,6 +424,16 @@
       margin-bottom: 16px;
     }
 
+    .hero-shloka {
+      font-family: var(--font-hindi);
+      color: var(--gold-bright);
+      font-size: clamp(0.95rem, 2.3vw, 1.12rem);
+      line-height: 1.85;
+      max-width: 540px;
+      margin: 0 auto 14px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
     .hero-names {
       font-family: var(--font-royal);
       font-size: clamp(2.2rem, 7vw, 4.15rem);
@@ -730,6 +740,77 @@
       box-shadow: 0 12px 24px rgba(74, 14, 23, 0.35);
     }
 
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--burgundy);
+      border: 1.5px solid var(--gold);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .explore-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Event Details Modal */
+    .event-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(20, 4, 7, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .event-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .event-modal-card {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      background: linear-gradient(180deg, #fdf8ee 0%, #f4e8cf 100%);
+      color: var(--text-dark);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 36px 26px 30px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .event-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--burgundy);
+      font-size: 1.9rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     /* =========================================================
        7. ROYAL PHOTO GALLERY & LIGHTBOX
     ========================================================== */
@@ -902,26 +983,64 @@
       bottom: 20px;
       right: 20px;
       z-index: 90;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: 46px;
+      border-radius: 999px;
       background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      transition: transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .audio-toggle.visible {
-      display: flex;
+      display: inline-flex;
     }
 
     .audio-toggle:hover {
-      transform: scale(1.08);
+      transform: scale(1.05);
+    }
+
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .audio-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .audio-toggle.is-playing .audio-bars i {
+      animation: soundWave 0.9s infinite ease-in-out;
+    }
+
+    .audio-toggle.is-playing .audio-bars i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .audio-toggle.is-playing .audio-bars i:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
     }
 
     /* =========================================================
@@ -984,9 +1103,13 @@
 </head>
 <body class="gates-closed">
 
-  <!-- Optional Background Music (Replace src with your own .mp3 file like 'audio/shehnai.mp3') -->
-  <audio id="bgMusic" loop preload="none">
-    <!-- <source src="audio/shehnai.mp3" type="audio/mpeg" /> -->
+  <!-- Optional Background Music:
+       To use your own Ganesh Shlok or Shehnai MP3, create an 'audio' folder
+       next to this index.html and save your file as 'audio/wedding-shlok.mp3'.
+       If no MP3 is uploaded, a gentle built-in Raag Yaman tanpura & bansuri
+       melody plays automatically when the guest opens the invitation. -->
+  <audio id="weddingAudio" loop preload="none">
+    <source src="audio/wedding-shlok.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- Subtle Rotating Mandala Watermark -->
@@ -1037,20 +1160,16 @@
         <!-- Minimalist Royal Ganesha Emblem SVG -->
         <svg class="ganesha-icon" viewBox="0 0 64 64" fill="none" stroke="#E6CFA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M32 8 C29 12, 35 15, 32 19" />
-          <path d="M22 22 C16 20, 12 25, 16 32 C19 37, 23 36, 25 33" />
-          <path d="M42 22 C48 20, 52 25, 48 32 C45 37, 41 36, 39 33" />
-          <path d="M24 22 C24 18, 40 18, 40 22 C40 31, 35 34, 34 42 C33.5 47, 29 50, 25 48 C22 46, 22 43, 25 42" />
-          <path d="M18 46 C24 54, 40 54, 46 46" />
-          <circle cx="32" cy="24" r="1.4" fill="#E6CFA0" />
-        </svg>
-
-        <p class="gate-shloka">|| श्री गणेशाय नमः ||</p>
+        <p class="gate-shloka">॥ श्री गणेशाय नमः ॥</p>
         <div class="gate-monogram gold-text-light">S &amp; Y</div>
         <p class="gate-subtitle">Shubh Vivah</p>
 
         <button type="button" class="open-btn" id="openGateBtn">
           Tap to Open Invitation
         </button>
+        <p style="margin-top: 12px; font-family: var(--font-serif); font-size: 0.85rem; color: rgba(243, 220, 138, 0.8); letter-spacing: 0.06em;">
+          Best experienced with auspicious music
+        </p>
       </div>
     </div>
   </div>
@@ -1062,7 +1181,11 @@
     <!-- 1. HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-arch-frame">
-        <p class="hero-blessing">|| श्री गणेशाय नमः ||</p>
+        <p class="hero-blessing">॥ श्री गणेशाय नमः ॥</p>
+        <p class="hero-shloka">
+          वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+          निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+        </p>
 
         <div class="ornate-divider">
           <span class="line"></span>
@@ -1192,10 +1315,13 @@
               </div>
             </div>
 
-            <a class="map-btn" href="https://maps.app.goo.gl/YJtBB3oT9HEb4Ea78?g_st=ac" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              View Location on Google Maps
-            </a>
+            <div>
+              <button type="button" class="explore-btn" data-event="ring">Explore Celebration</button>
+              <a class="map-btn" href="https://maps.app.goo.gl/YJtBB3oT9HEb4Ea78?g_st=ac" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Get Directions
+              </a>
+            </div>
           </article>
 
           <!-- Event 2: Haldi & Mehendi -->
@@ -1226,10 +1352,13 @@
               </div>
             </div>
 
-            <a class="map-btn" href="https://goo.gl/maps/tBsQYj1TCY5Dzy3n7?g_st=ac" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              View Location on Google Maps
-            </a>
+            <div>
+              <button type="button" class="explore-btn" data-event="haldi">Explore Celebration</button>
+              <a class="map-btn" href="https://goo.gl/maps/tBsQYj1TCY5Dzy3n7?g_st=ac" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Get Directions
+              </a>
+            </div>
           </article>
 
           <!-- Event 3: The Royal Wedding -->
@@ -1255,10 +1384,13 @@
               </div>
             </div>
 
-            <a class="map-btn" href="https://maps.app.goo.gl/gom5nQHpBxSEu2jz9" target="_blank" rel="noopener noreferrer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              View Location on Google Maps
-            </a>
+            <div>
+              <button type="button" class="explore-btn" data-event="wedding">Explore Celebration</button>
+              <a class="map-btn" href="https://maps.app.goo.gl/gom5nQHpBxSEu2jz9" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Get Directions
+              </a>
+            </div>
           </article>
         </div>
       </div>
@@ -1327,6 +1459,7 @@
   <!-- 5. ELEGANT FOOTER (NO RSVP) -->
   <footer>
     <div class="container">
+      <p style="font-family: var(--font-hindi); color: var(--gold-light); font-size: 1.1rem; letter-spacing: 0.1em; margin-bottom: 10px;">॥ शुभ विवाह ॥</p>
       <p class="footer-blessing">
         With the blessings of elders and love of both families
       </p>
@@ -1338,9 +1471,24 @@
       </div>
 
       <p class="footer-names gold-text-light">Shatakshi &amp; Yatin</p>
-      <p class="footer-date">09 . 02 . 2027</p>
+      <p class="footer-date">4 &ndash; 9 FEBRUARY 2027</p>
     </div>
   </footer>
+
+  <!-- Event Details Modal -->
+  <div class="event-modal" id="eventModal" role="dialog" aria-modal="true" aria-label="Event Details">
+    <div class="event-modal-card">
+      <button type="button" class="event-modal-close" id="eventModalClose" aria-label="Close">&times;</button>
+      <p class="event-date" id="emDate"></p>
+      <h3 class="event-name" id="emTitle" style="margin-bottom: 12px;"></h3>
+      <p class="event-desc" id="emDesc"></p>
+      <div class="event-venue-box">
+        <p class="event-venue-title" id="emVenue"></p>
+        <p class="event-address" id="emAddress"></p>
+      </div>
+      <a class="map-btn" id="emMapLink" href="#" target="_blank" rel="noopener noreferrer">Get Directions</a>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
@@ -1354,55 +1502,142 @@
   </div>
 
   <!-- Floating Audio Mute/Unmute Toggle -->
-  <button type="button" class="audio-toggle" id="audioToggle" aria-label="Toggle background music" title="Toggle music">
-    <svg id="audioIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-    </svg>
+  <button type="button" class="audio-toggle" id="audioToggle" aria-label="Toggle background music" title="Play / Pause Music">
+    <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="audioLabel">Music</span>
   </button>
 
   <script>
     (function () {
       /* =========================================================
-         1. GATE OPENING ANIMATION & OPTIONAL AUDIO
+         1. GATE OPENING ANIMATION & DUAL-MODE AUSPICIOUS AUDIO
+            - First tries to play 'audio/wedding-shlok.mp3' if uploaded.
+            - Otherwise seamlessly plays a warm Web Audio API Raag Yaman
+              tanpura drone & gentle bansuri-style melody.
       ========================================================== */
       const gateOverlay = document.getElementById('gate-overlay');
       const openGateBtn = document.getElementById('openGateBtn');
-      const bgMusic = document.getElementById('bgMusic');
+      const weddingAudio = document.getElementById('weddingAudio');
       const audioToggle = document.getElementById('audioToggle');
+      const audioLabel = document.getElementById('audioLabel');
+
       let petalsStarted = false;
+      let audioCtx = null;
+      let synthTimer = null;
+      let droneOscs = [];
+      let isPlaying = false;
+      let usingCustomAudio = false;
+
+      function startSynthMelody() {
+        if (synthTimer) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        audioCtx = audioCtx || new AudioContextClass();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // Warm tanpura drone (D3 & A3)
+        droneOscs = [146.83, 220.0].map((freq) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.018;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          return osc;
+        });
+
+        // Auspicious Raag Yaman notes (soft bansuri-inspired envelope)
+        const scale = [293.66, 329.63, 369.99, 415.30, 440.00, 493.88, 554.37, 587.33];
+        const pattern = [0, 1, 2, 4, 2, 1, 0, 4, 5, 6, 7, 6, 4, 2, 1, 0];
+        let step = 0;
+
+        function playNote() {
+          if (!isPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const freq = scale[pattern[step % pattern.length]];
+          step += 1;
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.2);
+        }
+
+        playNote();
+        synthTimer = setInterval(playNote, 1850);
+      }
+
+      function stopSynthMelody() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        droneOscs.forEach((osc) => {
+          try { osc.stop(); } catch (_) {}
+        });
+        droneOscs = [];
+      }
+
+      function updateAudioUI() {
+        audioToggle.classList.toggle('is-playing', isPlaying);
+        audioToggle.style.opacity = isPlaying ? '1' : '0.68';
+        audioLabel.textContent = isPlaying ? 'Playing' : 'Paused';
+      }
+
+      async function startMusic() {
+        if (isPlaying) return;
+        isPlaying = true;
+        audioToggle.classList.add('visible');
+        updateAudioUI();
+
+        try {
+          weddingAudio.volume = 0.45;
+          await weddingAudio.play();
+          usingCustomAudio = true;
+        } catch (_) {
+          usingCustomAudio = false;
+          startSynthMelody();
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        updateAudioUI();
+        if (usingCustomAudio) {
+          weddingAudio.pause();
+        }
+        stopSynthMelody();
+      }
 
       openGateBtn.addEventListener('click', () => {
         gateOverlay.classList.add('opened');
         document.body.classList.remove('gates-closed');
 
-        // Start gentle falling petals & gold dust
         if (!petalsStarted) {
           petalsStarted = true;
           initPetals();
         }
 
-        // Gracefully attempt to play audio only if a source is provided
-        if (bgMusic && bgMusic.querySelector('source')) {
-          bgMusic.volume = 0.45;
-          bgMusic.play().then(() => {
-            audioToggle.classList.add('visible');
-          }).catch(() => {
-            // Silently ignore autoplay restrictions
-          });
-        }
+        startMusic();
       });
 
       audioToggle.addEventListener('click', () => {
-        if (!bgMusic) return;
-        if (bgMusic.paused) {
-          bgMusic.play().catch(() => {});
-          audioToggle.style.opacity = '1';
-        } else {
-          bgMusic.pause();
-          audioToggle.style.opacity = '0.55';
-        }
+        if (isPlaying) stopMusic();
+        else startMusic();
       });
 
       /* =========================================================
@@ -1585,6 +1820,58 @@
           else openLightbox(currentIndex + 1);
         }
       }, { passive: true });
+
+      /* =========================================================
+         6. EVENT DETAILS MODAL (NO TIMINGS, NO RSVP)
+      ========================================================== */
+      const eventData = {
+        ring: {
+          date: '4 February 2027',
+          title: 'Ring Ceremony',
+          desc: 'An enchanting evening of timeless promises, sparkling rings, and joyful celebration as two hearts begin their forever.',
+          venue: 'Ananda Banquet',
+          address: 'Bijnor–Najibabad Road, Kiratpur',
+          map: 'https://maps.app.goo.gl/YJtBB3oT9HEb4Ea78?g_st=ac'
+        },
+        haldi: {
+          date: '7 February 2027',
+          title: 'Haldi & Mehendi',
+          desc: 'A sun-kissed afternoon filled with vibrant turmeric blessings, intricate henna artistry, laughter, and joyful folk melodies.',
+          venue: 'At Residence',
+          address: '941/1, Gandhi Nagar, Muzaffarnagar',
+          map: 'https://goo.gl/maps/tBsQYj1TCY5Dzy3n7?g_st=ac'
+        },
+        wedding: {
+          date: '9 February 2027',
+          title: 'The Royal Wedding',
+          desc: 'The sacred pheras beneath the starlit sky, uniting two souls and two families in an eternal bond of love and tradition.',
+          venue: 'Prem Bandhan Banquet Hall',
+          address: 'Near Primary School, Malli Bamori, Haldwani',
+          map: 'https://maps.app.goo.gl/gom5nQHpBxSEu2jz9'
+        }
+      };
+
+      const eventModal = document.getElementById('eventModal');
+      const eventModalClose = document.getElementById('eventModalClose');
+
+      document.querySelectorAll('.explore-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = eventData[btn.getAttribute('data-event')];
+          if (!item) return;
+          document.getElementById('emDate').textContent = item.date;
+          document.getElementById('emTitle').textContent = item.title;
+          document.getElementById('emDesc').textContent = item.desc;
+          document.getElementById('emVenue').textContent = item.venue;
+          document.getElementById('emAddress').textContent = item.address;
+          document.getElementById('emMapLink').href = item.map;
+          eventModal.classList.add('active');
+        });
+      });
+
+      eventModalClose.addEventListener('click', () => eventModal.classList.remove('active'));
+      eventModal.addEventListener('click', (e) => {
+        if (e.target === eventModal) eventModal.classList.remove('active');
+      });
     })();
   </script>
 </body>
